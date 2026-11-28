@@ -1,0 +1,4 @@
+{"question_id": "a6a4032e05998d2df71c", "reference": "210", "arrival_s": 0, "deadline_s": 240, "trace_id": "quiet-force-0", "seed": 980000, "scored": false, "initial_budget": null, "class": "signal"}
+{"question_id": "fe3a9c891eae79f14da3", "reference": "399", "arrival_s": 1, "deadline_s": 240, "trace_id": "quiet-force-1", "seed": 980001, "scored": false, "initial_budget": null, "class": "signal"}
+{"question_id": "7b4a888a3ffb70bbeb5e", "reference": "2014", "arrival_s": 2, "deadline_s": 240, "trace_id": "quiet-force-2", "seed": 980002, "scored": false, "initial_budget": null, "class": "signal"}
+{"question_id": "9b8354bb5cc2bb2fb58b", "reference": "4", "arrival_s": 3, "deadline_s": 240, "trace_id": "quiet-force-3", "seed": 980003, "scored": false, "initial_budget": null, "class": "signal"}

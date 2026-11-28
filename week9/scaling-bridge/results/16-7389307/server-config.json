@@ -1,0 +1,26 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "contract": "legacy",
+  "cue": [
+    271,
+    40,
+    686,
+    2936,
+    13295,
+    323,
+    2968,
+    279,
+    1590,
+    4226,
+    1431,
+    624,
+    151668,
+    271
+  ],
+  "close_id": 151668,
+  "eos_id": 151645,
+  "answer_cap": 2048,
+  "closing_brace_id": null,
+  "max_num_seqs": 16,
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+}

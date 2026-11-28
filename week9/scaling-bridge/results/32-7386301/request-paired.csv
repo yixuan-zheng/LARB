@@ -1,0 +1,10 @@
+block,coin_seed,slots,treatment,control,paired_requests,on_time_correct_gained,on_time_correct_lost,eventual_correct_gained,eventual_correct_lost,output_tokens_delta
+block-1,151,32,coin-arrival,arrival,36,4,0,0,1,-47458
+block-1,151,32,coin-arrival,coin,36,1,0,0,0,-603
+block-1,151,32,coin,fixed4k,36,4,0,0,1,-24936
+block-1,151,32,coin,fixed8k,36,3,0,0,1,-52106
+block-1,151,32,coin-arrival,fixed4k,36,5,0,0,1,-25539
+block-1,151,32,coin-arrival,fixed8k,36,4,0,0,1,-52709
+block-2,411,32,coin-arrival,arrival,36,7,0,1,2,-54753
+block-2,411,32,coin-arrival,fixed4k,36,9,0,1,3,-29816
+block-2,411,32,coin-arrival,fixed8k,36,8,1,1,4,-59449

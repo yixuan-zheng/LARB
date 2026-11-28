@@ -1,0 +1,14 @@
+{
+  "job": 7386236,
+  "gpu": "NVIDIA L40S",
+  "gpu_memory_mib": 46068,
+  "slots": 16,
+  "host_cpus": 8,
+  "host_memory_gb": 48,
+  "started_et": "2026-11-27T12:58:57-05:00",
+  "model_load_gib": 7.6171,
+  "kv_cache_gib": 29.54,
+  "kv_cache_tokens": 215088,
+  "vllm_concurrency_estimate_at_full_context": 17.5,
+  "evidence": "Slurm GPU startup and node-local vLLM startup log"
+}

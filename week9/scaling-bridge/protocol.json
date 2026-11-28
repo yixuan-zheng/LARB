@@ -1,0 +1,22 @@
+{
+  "deadline_seconds": 240,
+  "client_limit_seconds": 0.1,
+  "engine_submission_limit_seconds": 0.25,
+  "answer_allowance": 2048,
+  "pressure_persistence_steps": 2,
+  "threshold_by_slots": {"16": 4, "32": 8},
+  "candidate_pulse_start_seconds": [30, 50],
+  "pulse_interval_seconds": 0.25,
+  "prefill_interval_seconds": 0.12,
+  "follow_on_interval_seconds": 0.8,
+  "minimum_follow_on_gap_seconds": 0.5,
+  "quiet_schedule_seconds": [0, 1, 2, 3],
+  "core_block_order": [
+    ["arrival", "coin-arrival", "fixed4k", "fixed8k", "coin", "coin-live"],
+    ["coin-arrival", "arrival", "fixed8k", "fixed4k", "coin-live", "coin"]
+  ],
+  "max_core_start_elapsed_seconds": 14800,
+  "max_optional_start_elapsed_seconds": 11100,
+  "relative_goodput_screen": 0.05,
+  "accuracy_loss_screen_pp": 2.0
+}

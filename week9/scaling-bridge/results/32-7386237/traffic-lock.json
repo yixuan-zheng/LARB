@@ -1,0 +1,962 @@
+{
+  "slots": 32,
+  "threshold": 8,
+  "pulse_start_s": 30,
+  "protocol": {
+    "deadline_seconds": 240,
+    "client_limit_seconds": 0.1,
+    "engine_submission_limit_seconds": 0.25,
+    "answer_allowance": 2048,
+    "pressure_persistence_steps": 2,
+    "threshold_by_slots": {
+      "16": 4,
+      "32": 8
+    },
+    "candidate_pulse_start_seconds": [
+      30,
+      50
+    ],
+    "pulse_interval_seconds": 0.25,
+    "prefill_interval_seconds": 0.12,
+    "follow_on_interval_seconds": 0.8,
+    "minimum_follow_on_gap_seconds": 0.5,
+    "quiet_schedule_seconds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "core_block_order": [
+      [
+        "arrival",
+        "coin-arrival",
+        "fixed4k",
+        "fixed8k",
+        "coin",
+        "coin-live"
+      ],
+      [
+        "coin-arrival",
+        "arrival",
+        "fixed8k",
+        "fixed4k",
+        "coin-live",
+        "coin"
+      ]
+    ],
+    "max_core_start_elapsed_seconds": 14800,
+    "max_optional_start_elapsed_seconds": 11100,
+    "relative_goodput_screen": 0.05,
+    "accuracy_loss_screen_pp": 2.0
+  },
+  "blocks": [
+    {
+      "block": "block-1",
+      "coin_seed": 151,
+      "rows": [
+        {
+          "question": "9dadcec4ce9dd05f4eb2",
+          "request_class": "signal",
+          "arrival_s": 0.0,
+          "coin": 1,
+          "generation_seed": 995000
+        },
+        {
+          "question": "5f6fa054e8d06e021f9f",
+          "request_class": "signal",
+          "arrival_s": 0.12,
+          "coin": 1,
+          "generation_seed": 995001
+        },
+        {
+          "question": "2bf992caa662143d177d",
+          "request_class": "signal",
+          "arrival_s": 0.24,
+          "coin": 1,
+          "generation_seed": 995002
+        },
+        {
+          "question": "9546fca3a130ae853006",
+          "request_class": "signal",
+          "arrival_s": 0.36,
+          "coin": 1,
+          "generation_seed": 995003
+        },
+        {
+          "question": "5acc6365946cc933628a",
+          "request_class": "signal",
+          "arrival_s": 0.48,
+          "coin": 2,
+          "generation_seed": 995004
+        },
+        {
+          "question": "0c22491e13ae71150f03",
+          "request_class": "signal",
+          "arrival_s": 0.6,
+          "coin": 1,
+          "generation_seed": 995005
+        },
+        {
+          "question": "5d9af7732c6213f6696f",
+          "request_class": "signal",
+          "arrival_s": 0.72,
+          "coin": 1,
+          "generation_seed": 995006
+        },
+        {
+          "question": "fb3b58905ee0abc1548d",
+          "request_class": "signal",
+          "arrival_s": 0.84,
+          "coin": 1,
+          "generation_seed": 995007
+        },
+        {
+          "question": "a0ae612873d38d6e6310",
+          "request_class": "signal",
+          "arrival_s": 0.96,
+          "coin": 1,
+          "generation_seed": 995008
+        },
+        {
+          "question": "e6e0f3e26f164f72a0a5",
+          "request_class": "signal",
+          "arrival_s": 1.08,
+          "coin": 1,
+          "generation_seed": 995009
+        },
+        {
+          "question": "764dca3c56aa4424b0be",
+          "request_class": "signal",
+          "arrival_s": 1.2,
+          "coin": 1,
+          "generation_seed": 995010
+        },
+        {
+          "question": "320596b3af4a8308df44",
+          "request_class": "signal",
+          "arrival_s": 1.32,
+          "coin": 1,
+          "generation_seed": 995011
+        },
+        {
+          "question": "19257438d9cb660f05b4",
+          "request_class": "signal",
+          "arrival_s": 1.44,
+          "coin": 1,
+          "generation_seed": 995012
+        },
+        {
+          "question": "3f3a4cd95f6a07da40b1",
+          "request_class": "signal",
+          "arrival_s": 1.56,
+          "coin": 1,
+          "generation_seed": 995013
+        },
+        {
+          "question": "b866278ee09d8942a9c2",
+          "request_class": "signal",
+          "arrival_s": 1.68,
+          "coin": 1,
+          "generation_seed": 995014
+        },
+        {
+          "question": "2c3d89ca5aca2bca6736",
+          "request_class": "signal",
+          "arrival_s": 1.8,
+          "coin": 1,
+          "generation_seed": 995015
+        },
+        {
+          "question": "a86878567dd84543bb81",
+          "request_class": "signal",
+          "arrival_s": 1.92,
+          "coin": 2,
+          "generation_seed": 995016
+        },
+        {
+          "question": "457b371bcc4edec608a5",
+          "request_class": "signal",
+          "arrival_s": 2.04,
+          "coin": 2,
+          "generation_seed": 995017
+        },
+        {
+          "question": "cc873be4a5381a7f2ba9",
+          "request_class": "signal",
+          "arrival_s": 2.16,
+          "coin": 2,
+          "generation_seed": 995018
+        },
+        {
+          "question": "ced521d94764b4a34fa4",
+          "request_class": "signal",
+          "arrival_s": 2.28,
+          "coin": 1,
+          "generation_seed": 995019
+        },
+        {
+          "question": "c8906082d93c369b27b5",
+          "request_class": "signal",
+          "arrival_s": 2.4,
+          "coin": 2,
+          "generation_seed": 995020
+        },
+        {
+          "question": "78be595e734b55989b46",
+          "request_class": "signal",
+          "arrival_s": 2.52,
+          "coin": 1,
+          "generation_seed": 995021
+        },
+        {
+          "question": "85653199a0dddf2375b6",
+          "request_class": "signal",
+          "arrival_s": 2.64,
+          "coin": 2,
+          "generation_seed": 995022
+        },
+        {
+          "question": "de1eea26a5aa7c721522",
+          "request_class": "signal",
+          "arrival_s": 2.76,
+          "coin": 1,
+          "generation_seed": 995023
+        },
+        {
+          "question": "a6a4032e05998d2df71c",
+          "request_class": "filler",
+          "arrival_s": 2.88,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "fe3a9c891eae79f14da3",
+          "request_class": "filler",
+          "arrival_s": 3.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "7b4a888a3ffb70bbeb5e",
+          "request_class": "filler",
+          "arrival_s": 3.12,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "9b8354bb5cc2bb2fb58b",
+          "request_class": "filler",
+          "arrival_s": 3.24,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "bd6b412f969f4daeca56",
+          "request_class": "filler",
+          "arrival_s": 3.36,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "036dedd954daf5027bcb",
+          "request_class": "filler",
+          "arrival_s": 3.48,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "5716cd03b332baf3c834",
+          "request_class": "filler",
+          "arrival_s": 3.6,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "0e57f5adf29c4ddfdd69",
+          "request_class": "filler",
+          "arrival_s": 3.72,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "9b8354bb5cc2bb2fb58b",
+          "request_class": "filler",
+          "arrival_s": 30.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "bd6b412f969f4daeca56",
+          "request_class": "filler",
+          "arrival_s": 30.25,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "036dedd954daf5027bcb",
+          "request_class": "filler",
+          "arrival_s": 30.5,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "5716cd03b332baf3c834",
+          "request_class": "filler",
+          "arrival_s": 30.75,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "0e57f5adf29c4ddfdd69",
+          "request_class": "filler",
+          "arrival_s": 31.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "68e8d6edb3a03047f45b",
+          "request_class": "filler",
+          "arrival_s": 31.25,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "b7632ee41494461c5f94",
+          "request_class": "filler",
+          "arrival_s": 31.5,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "ae56623444a233a52eec",
+          "request_class": "filler",
+          "arrival_s": 31.75,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "9d268e1aed0e655fdede",
+          "request_class": "filler",
+          "arrival_s": 32.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "a6a4032e05998d2df71c",
+          "request_class": "filler",
+          "arrival_s": 32.25,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "fe3a9c891eae79f14da3",
+          "request_class": "filler",
+          "arrival_s": 32.5,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "7b4a888a3ffb70bbeb5e",
+          "request_class": "filler",
+          "arrival_s": 32.75,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "9b8354bb5cc2bb2fb58b",
+          "request_class": "filler",
+          "arrival_s": 33.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "bd6b412f969f4daeca56",
+          "request_class": "filler",
+          "arrival_s": 33.25,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "036dedd954daf5027bcb",
+          "request_class": "filler",
+          "arrival_s": 33.5,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "5716cd03b332baf3c834",
+          "request_class": "filler",
+          "arrival_s": 33.75,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "0e57f5adf29c4ddfdd69",
+          "request_class": "filler",
+          "arrival_s": 34.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "68e8d6edb3a03047f45b",
+          "request_class": "filler",
+          "arrival_s": 34.25,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "b7632ee41494461c5f94",
+          "request_class": "filler",
+          "arrival_s": 34.5,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "ae56623444a233a52eec",
+          "request_class": "filler",
+          "arrival_s": 34.75,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "a278521e9dfab4c4bdbb",
+          "request_class": "signal",
+          "arrival_s": 35.5,
+          "coin": 2,
+          "generation_seed": 995024
+        },
+        {
+          "question": "722b34869265a09b9836",
+          "request_class": "signal",
+          "arrival_s": 36.3,
+          "coin": 1,
+          "generation_seed": 995025
+        },
+        {
+          "question": "b68f24392d3c5242905a",
+          "request_class": "signal",
+          "arrival_s": 37.1,
+          "coin": 2,
+          "generation_seed": 995026
+        },
+        {
+          "question": "9d2e5b52d1acfc590390",
+          "request_class": "signal",
+          "arrival_s": 37.9,
+          "coin": 1,
+          "generation_seed": 995027
+        },
+        {
+          "question": "98bb9a0e26af7393c865",
+          "request_class": "signal",
+          "arrival_s": 38.7,
+          "coin": 1,
+          "generation_seed": 995028
+        },
+        {
+          "question": "97d5219c26d5f213d15d",
+          "request_class": "signal",
+          "arrival_s": 39.5,
+          "coin": 1,
+          "generation_seed": 995029
+        },
+        {
+          "question": "e69c96862ea91bd8a379",
+          "request_class": "signal",
+          "arrival_s": 40.3,
+          "coin": 2,
+          "generation_seed": 995030
+        },
+        {
+          "question": "7ab99f8cb54794c53137",
+          "request_class": "signal",
+          "arrival_s": 41.1,
+          "coin": 2,
+          "generation_seed": 995031
+        },
+        {
+          "question": "f6f5fe9bbdd23c30abfc",
+          "request_class": "signal",
+          "arrival_s": 41.9,
+          "coin": 1,
+          "generation_seed": 995032
+        },
+        {
+          "question": "6fe518888bc76580a2ae",
+          "request_class": "signal",
+          "arrival_s": 42.7,
+          "coin": 1,
+          "generation_seed": 995033
+        },
+        {
+          "question": "ecf5fa925de2e2eca47d",
+          "request_class": "signal",
+          "arrival_s": 43.5,
+          "coin": 1,
+          "generation_seed": 995034
+        },
+        {
+          "question": "8442b01bf873cb623d48",
+          "request_class": "signal",
+          "arrival_s": 44.3,
+          "coin": 2,
+          "generation_seed": 995035
+        }
+      ]
+    },
+    {
+      "block": "block-2",
+      "coin_seed": 411,
+      "rows": [
+        {
+          "question": "ec7aef671dc095b42ee0",
+          "request_class": "signal",
+          "arrival_s": 0.0,
+          "coin": 2,
+          "generation_seed": 996000
+        },
+        {
+          "question": "ad5b14b23ed9a9ea6232",
+          "request_class": "signal",
+          "arrival_s": 0.12,
+          "coin": 2,
+          "generation_seed": 996001
+        },
+        {
+          "question": "6143239b7cb06570b305",
+          "request_class": "signal",
+          "arrival_s": 0.24,
+          "coin": 1,
+          "generation_seed": 996002
+        },
+        {
+          "question": "caaa84b61268a620c123",
+          "request_class": "signal",
+          "arrival_s": 0.36,
+          "coin": 2,
+          "generation_seed": 996003
+        },
+        {
+          "question": "49bf307bbaac948242a7",
+          "request_class": "signal",
+          "arrival_s": 0.48,
+          "coin": 1,
+          "generation_seed": 996004
+        },
+        {
+          "question": "3bc2bf1b087393fd2e65",
+          "request_class": "signal",
+          "arrival_s": 0.6,
+          "coin": 1,
+          "generation_seed": 996005
+        },
+        {
+          "question": "7c1ba632402e9dd45afe",
+          "request_class": "signal",
+          "arrival_s": 0.72,
+          "coin": 2,
+          "generation_seed": 996006
+        },
+        {
+          "question": "611e204d0b80fae8ca1a",
+          "request_class": "signal",
+          "arrival_s": 0.84,
+          "coin": 2,
+          "generation_seed": 996007
+        },
+        {
+          "question": "d22077005f6bf5175fe5",
+          "request_class": "signal",
+          "arrival_s": 0.96,
+          "coin": 1,
+          "generation_seed": 996008
+        },
+        {
+          "question": "9615acb733aceee847de",
+          "request_class": "signal",
+          "arrival_s": 1.08,
+          "coin": 1,
+          "generation_seed": 996009
+        },
+        {
+          "question": "f9e30dcf297d8c78f6a1",
+          "request_class": "signal",
+          "arrival_s": 1.2,
+          "coin": 1,
+          "generation_seed": 996010
+        },
+        {
+          "question": "756bd921400e3e92899a",
+          "request_class": "signal",
+          "arrival_s": 1.32,
+          "coin": 1,
+          "generation_seed": 996011
+        },
+        {
+          "question": "8d3e6f48fb803d8ea2de",
+          "request_class": "signal",
+          "arrival_s": 1.44,
+          "coin": 1,
+          "generation_seed": 996012
+        },
+        {
+          "question": "94aeb3ff33b434794340",
+          "request_class": "signal",
+          "arrival_s": 1.56,
+          "coin": 2,
+          "generation_seed": 996013
+        },
+        {
+          "question": "4d710db54c0929af1010",
+          "request_class": "signal",
+          "arrival_s": 1.68,
+          "coin": 1,
+          "generation_seed": 996014
+        },
+        {
+          "question": "b7a57aeb6c6865f83571",
+          "request_class": "signal",
+          "arrival_s": 1.8,
+          "coin": 1,
+          "generation_seed": 996015
+        },
+        {
+          "question": "8b30a7be8ee0adc16f0a",
+          "request_class": "signal",
+          "arrival_s": 1.92,
+          "coin": 1,
+          "generation_seed": 996016
+        },
+        {
+          "question": "95755e105c5f44a632c6",
+          "request_class": "signal",
+          "arrival_s": 2.04,
+          "coin": 1,
+          "generation_seed": 996017
+        },
+        {
+          "question": "9c713fb13ae435bf4724",
+          "request_class": "signal",
+          "arrival_s": 2.16,
+          "coin": 1,
+          "generation_seed": 996018
+        },
+        {
+          "question": "035f5831e174711adc99",
+          "request_class": "signal",
+          "arrival_s": 2.28,
+          "coin": 1,
+          "generation_seed": 996019
+        },
+        {
+          "question": "5907389c86b8ef4a34a3",
+          "request_class": "signal",
+          "arrival_s": 2.4,
+          "coin": 2,
+          "generation_seed": 996020
+        },
+        {
+          "question": "f7d45d9e11fcf4f6e0ff",
+          "request_class": "signal",
+          "arrival_s": 2.52,
+          "coin": 1,
+          "generation_seed": 996021
+        },
+        {
+          "question": "48d6c7424d21c1ce971a",
+          "request_class": "signal",
+          "arrival_s": 2.64,
+          "coin": 1,
+          "generation_seed": 996022
+        },
+        {
+          "question": "2107ef2300b1d606532e",
+          "request_class": "signal",
+          "arrival_s": 2.76,
+          "coin": 1,
+          "generation_seed": 996023
+        },
+        {
+          "question": "a6a4032e05998d2df71c",
+          "request_class": "filler",
+          "arrival_s": 2.88,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "fe3a9c891eae79f14da3",
+          "request_class": "filler",
+          "arrival_s": 3.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "7b4a888a3ffb70bbeb5e",
+          "request_class": "filler",
+          "arrival_s": 3.12,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "9b8354bb5cc2bb2fb58b",
+          "request_class": "filler",
+          "arrival_s": 3.24,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "bd6b412f969f4daeca56",
+          "request_class": "filler",
+          "arrival_s": 3.36,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "036dedd954daf5027bcb",
+          "request_class": "filler",
+          "arrival_s": 3.48,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "5716cd03b332baf3c834",
+          "request_class": "filler",
+          "arrival_s": 3.6,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "0e57f5adf29c4ddfdd69",
+          "request_class": "filler",
+          "arrival_s": 3.72,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "9b8354bb5cc2bb2fb58b",
+          "request_class": "filler",
+          "arrival_s": 30.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "bd6b412f969f4daeca56",
+          "request_class": "filler",
+          "arrival_s": 30.25,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "036dedd954daf5027bcb",
+          "request_class": "filler",
+          "arrival_s": 30.5,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "5716cd03b332baf3c834",
+          "request_class": "filler",
+          "arrival_s": 30.75,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "0e57f5adf29c4ddfdd69",
+          "request_class": "filler",
+          "arrival_s": 31.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "68e8d6edb3a03047f45b",
+          "request_class": "filler",
+          "arrival_s": 31.25,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "b7632ee41494461c5f94",
+          "request_class": "filler",
+          "arrival_s": 31.5,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "ae56623444a233a52eec",
+          "request_class": "filler",
+          "arrival_s": 31.75,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "9d268e1aed0e655fdede",
+          "request_class": "filler",
+          "arrival_s": 32.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "a6a4032e05998d2df71c",
+          "request_class": "filler",
+          "arrival_s": 32.25,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "fe3a9c891eae79f14da3",
+          "request_class": "filler",
+          "arrival_s": 32.5,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "7b4a888a3ffb70bbeb5e",
+          "request_class": "filler",
+          "arrival_s": 32.75,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "9b8354bb5cc2bb2fb58b",
+          "request_class": "filler",
+          "arrival_s": 33.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "bd6b412f969f4daeca56",
+          "request_class": "filler",
+          "arrival_s": 33.25,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "036dedd954daf5027bcb",
+          "request_class": "filler",
+          "arrival_s": 33.5,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "5716cd03b332baf3c834",
+          "request_class": "filler",
+          "arrival_s": 33.75,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "0e57f5adf29c4ddfdd69",
+          "request_class": "filler",
+          "arrival_s": 34.0,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "68e8d6edb3a03047f45b",
+          "request_class": "filler",
+          "arrival_s": 34.25,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "b7632ee41494461c5f94",
+          "request_class": "filler",
+          "arrival_s": 34.5,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "ae56623444a233a52eec",
+          "request_class": "filler",
+          "arrival_s": 34.75,
+          "coin": null,
+          "generation_seed": null
+        },
+        {
+          "question": "8367bac953583369ff93",
+          "request_class": "signal",
+          "arrival_s": 35.5,
+          "coin": 1,
+          "generation_seed": 996024
+        },
+        {
+          "question": "6bd9973ab0e4cfe0c651",
+          "request_class": "signal",
+          "arrival_s": 36.3,
+          "coin": 2,
+          "generation_seed": 996025
+        },
+        {
+          "question": "311f98609d976ebfd1c5",
+          "request_class": "signal",
+          "arrival_s": 37.1,
+          "coin": 2,
+          "generation_seed": 996026
+        },
+        {
+          "question": "da1076490e365d456977",
+          "request_class": "signal",
+          "arrival_s": 37.9,
+          "coin": 1,
+          "generation_seed": 996027
+        },
+        {
+          "question": "9b7b776974cef0b5a4a3",
+          "request_class": "signal",
+          "arrival_s": 38.7,
+          "coin": 1,
+          "generation_seed": 996028
+        },
+        {
+          "question": "d76085a7723b21d6f038",
+          "request_class": "signal",
+          "arrival_s": 39.5,
+          "coin": 1,
+          "generation_seed": 996029
+        },
+        {
+          "question": "0c3438616fe86809dbf0",
+          "request_class": "signal",
+          "arrival_s": 40.3,
+          "coin": 2,
+          "generation_seed": 996030
+        },
+        {
+          "question": "cf73e68d95ba9141fa34",
+          "request_class": "signal",
+          "arrival_s": 41.1,
+          "coin": 2,
+          "generation_seed": 996031
+        },
+        {
+          "question": "66878f1c646c979a20c9",
+          "request_class": "signal",
+          "arrival_s": 41.9,
+          "coin": 2,
+          "generation_seed": 996032
+        },
+        {
+          "question": "055e011172b610fae76c",
+          "request_class": "signal",
+          "arrival_s": 42.7,
+          "coin": 2,
+          "generation_seed": 996033
+        },
+        {
+          "question": "ad962657bf5ed26b0e67",
+          "request_class": "signal",
+          "arrival_s": 43.5,
+          "coin": 1,
+          "generation_seed": 996034
+        },
+        {
+          "question": "d7e4655dab9bfda193f1",
+          "request_class": "signal",
+          "arrival_s": 44.3,
+          "coin": 2,
+          "generation_seed": 996035
+        }
+      ]
+    }
+  ]
+}

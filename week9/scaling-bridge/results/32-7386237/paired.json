@@ -1,0 +1,134 @@
+[
+  {
+    "block": "block-1",
+    "treatment": "coin-arrival",
+    "control": "arrival",
+    "n": 36,
+    "good_a": 28,
+    "good_b": 27,
+    "relative_goodput": 0.03703703703703698,
+    "accuracy_delta_pp": -8.333333333333334,
+    "meets_screen": false
+  },
+  {
+    "block": "block-1",
+    "treatment": "coin-arrival",
+    "control": "coin",
+    "n": 36,
+    "good_a": 28,
+    "good_b": 28,
+    "relative_goodput": 0.0,
+    "accuracy_delta_pp": -2.7777777777777777,
+    "meets_screen": false
+  },
+  {
+    "block": "block-1",
+    "treatment": "coin",
+    "control": "fixed4k",
+    "n": 36,
+    "good_a": 28,
+    "good_b": 29,
+    "relative_goodput": -0.03448275862068961,
+    "accuracy_delta_pp": -2.7777777777777777,
+    "meets_screen": false
+  },
+  {
+    "block": "block-1",
+    "treatment": "coin",
+    "control": "fixed8k",
+    "n": 36,
+    "good_a": 28,
+    "good_b": 27,
+    "relative_goodput": 0.03703703703703698,
+    "accuracy_delta_pp": -5.555555555555555,
+    "meets_screen": false
+  },
+  {
+    "block": "block-1",
+    "treatment": "coin-arrival",
+    "control": "fixed4k",
+    "n": 36,
+    "good_a": 28,
+    "good_b": 29,
+    "relative_goodput": -0.03448275862068961,
+    "accuracy_delta_pp": -5.555555555555555,
+    "meets_screen": false
+  },
+  {
+    "block": "block-1",
+    "treatment": "coin-arrival",
+    "control": "fixed8k",
+    "n": 36,
+    "good_a": 28,
+    "good_b": 27,
+    "relative_goodput": 0.03703703703703698,
+    "accuracy_delta_pp": -8.333333333333334,
+    "meets_screen": false
+  },
+  {
+    "block": "block-2",
+    "treatment": "coin-arrival",
+    "control": "arrival",
+    "n": 36,
+    "good_a": 27,
+    "good_b": 23,
+    "relative_goodput": 0.17391304347826098,
+    "accuracy_delta_pp": 2.7777777777777777,
+    "meets_screen": true
+  },
+  {
+    "block": "block-2",
+    "treatment": "coin-arrival",
+    "control": "fixed4k",
+    "n": 36,
+    "good_a": 27,
+    "good_b": 25,
+    "relative_goodput": 0.08000000000000007,
+    "accuracy_delta_pp": 2.7777777777777777,
+    "meets_screen": true
+  },
+  {
+    "block": "block-2",
+    "treatment": "coin-arrival",
+    "control": "fixed8k",
+    "n": 36,
+    "good_a": 27,
+    "good_b": 21,
+    "relative_goodput": 0.2857142857142858,
+    "accuracy_delta_pp": -2.7777777777777777,
+    "meets_screen": false
+  },
+  {
+    "block": "pooled",
+    "treatment": "coin-arrival",
+    "control": "arrival",
+    "n": 72,
+    "good_a": 55,
+    "good_b": 50,
+    "relative_goodput": 0.10000000000000009,
+    "accuracy_delta_pp": -2.7777777777777777,
+    "meets_screen": false
+  },
+  {
+    "block": "pooled",
+    "treatment": "coin-arrival",
+    "control": "fixed4k",
+    "n": 72,
+    "good_a": 55,
+    "good_b": 54,
+    "relative_goodput": 0.0185185185185186,
+    "accuracy_delta_pp": -1.3888888888888888,
+    "meets_screen": false
+  },
+  {
+    "block": "pooled",
+    "treatment": "coin-arrival",
+    "control": "fixed8k",
+    "n": 72,
+    "good_a": 55,
+    "good_b": 48,
+    "relative_goodput": 0.14583333333333326,
+    "accuracy_delta_pp": -5.555555555555555,
+    "meets_screen": false
+  }
+]

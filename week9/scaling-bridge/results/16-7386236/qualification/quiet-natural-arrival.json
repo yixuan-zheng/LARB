@@ -1,0 +1,15 @@
+{
+  "medium": 0,
+  "high": 4,
+  "low": 0,
+  "answer_tagged": 4,
+  "natural": 2,
+  "binding": 2,
+  "reductions": 0,
+  "cuts": 0,
+  "binding_cuts": 0,
+  "max_waiting": 0,
+  "correct_any": 2,
+  "normal_any": 4,
+  "peak_running": 4
+}
