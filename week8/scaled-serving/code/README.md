@@ -14,6 +14,7 @@ its hashes are checked by `larb_week8.config.verify_week7_source_lock()`.
 | `larb_week8/audit.py` | Safe normalised grading and the P1 slope audit |
 | `tools/candidate_phase.py` | Historical P2A/P2B stage CLI (`build`, `plan`, `calibration`, `live`, `freeze`, `main`) |
 | `tools/analyze_slope_history.py` | Reproduces the family-level 4k→8k slope analysis |
+| `tools/plot_accuracy_on_time.py` | Paper figures: accuracy vs correct-on-time for P2C and P3C, with and without admission-only |
 | `tests/test_pilot.py` | CPU tests for the P2C trace shape, phase plan, paired arithmetic and fail-fast decisions |
 | `tests/test_prefill.py` | CPU tests for the P3C prefilled trace, six-arm plan, cut targets and decision arithmetic |
 | `tests/test_pipeline.py` | CPU tests for preview, calibration, live check, candidate freeze and runner boundaries |
@@ -48,6 +49,10 @@ $APY -m larb_week8.prefill --stage build
 $APY -m larb_week8.prefill --stage plan
 $PY  -m larb_week8.prefill --stage run --out $WEEK8/results/p3c/prefill
 $APY -m larb_week8.prefill --stage analyse --out $WEEK8/results/p3c/prefill
+
+# Paper figures (CPU only; needs matplotlib, which the serving/analysis
+# venvs lack -- run with a matplotlib-capable interpreter)
+python3 $WEEK8/code/tools/plot_accuracy_on_time.py --png
 ```
 
 `run` refuses without `SLURM_JOB_ID` unless `LARB_ALLOW_NO_SLURM=1` is set.
