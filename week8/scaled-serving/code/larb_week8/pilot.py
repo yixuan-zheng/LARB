@@ -95,11 +95,12 @@ def build_all(which: str = "both", trace_dir: Path | None = None) -> dict:
     for spec in trace_specs(which, cfg):
         entries[spec["name"]] = build_trace(spec, cfg, trace_dir)
     manifest_path = Path(trace_dir or TRACE_DIR) / "manifest-p2c.json"
-    manifest = config.read_json(manifest_path) if manifest_path.exists() else {"traces": {}}
-    manifest.update({"config": str(CONFIG_PATH.relative_to(config.WEEK8_ROOT)),
-                     "generated_at": config.utc_now(),
-                     "traces": {**manifest.get("traces", {}), **entries}})
-    config.write_json(manifest_path, manifest)
+    manifest, traces = config.merge_manifest_entries(manifest_path, entries)
+    if traces != manifest.get("traces", {}):
+        manifest.update({"config": str(CONFIG_PATH.relative_to(config.WEEK8_ROOT)),
+                         "generated_at": config.utc_now(),
+                         "traces": traces})
+        config.write_json(manifest_path, manifest)
     return entries
 
 
@@ -168,12 +169,13 @@ def build_prefill_all(trace_dir: Path | None = None) -> dict:
     cfg = load_prefill_config()
     entry = build_prefill_trace(cfg, trace_dir)
     manifest_path = Path(trace_dir or TRACE_DIR) / "manifest-p3c.json"
-    manifest = config.read_json(manifest_path) if manifest_path.exists() else {"traces": {}}
-    manifest.update({"config": str(PREFILL_CONFIG_PATH.relative_to(config.WEEK8_ROOT)),
-                     "generated_at": config.utc_now(),
-                     "traces": {**manifest.get("traces", {}),
-                                cfg["design"]["trace_name"]: entry}})
-    config.write_json(manifest_path, manifest)
+    manifest, traces = config.merge_manifest_entries(
+        manifest_path, {cfg["design"]["trace_name"]: entry})
+    if traces != manifest.get("traces", {}):
+        manifest.update({"config": str(PREFILL_CONFIG_PATH.relative_to(config.WEEK8_ROOT)),
+                         "generated_at": config.utc_now(),
+                         "traces": traces})
+        config.write_json(manifest_path, manifest)
     return entry
 
 

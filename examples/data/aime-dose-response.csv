@@ -1,0 +1,5 @@
+run,pairs,correct_4k,correct_6k,correct_8k
+24-item gate (seed 900000),24,8,8,10
+48-item (seed 900000),48,18,22,27
+48-item (seed 910000),48,17,22,26
+combined (96 pairs),96,35,44,53

@@ -10,6 +10,10 @@ queue-aware admission rule is the best candidate but is **not confirmed**.
 a tunable miss band, and the in-flight cut does not beat admission-only on
 correct-on-time.
 
+The `results/` paths linked from the reports below are gitignored local run
+records. The compact P2C/P3C summaries and paired differences used by the
+artifact are committed under `examples/data/`.
+
 ## Key results
 
 | Result | Evidence |
@@ -60,6 +64,7 @@ correct-on-time.
 | `code/larb_week8/` | Pool, traces, preview/calibration analysis, decision, GPU runner, transition check, `pilot.py` (P2C), `prefill.py` (P3C). Imports the frozen week 7 code. |
 | `code/tools/` | Pool/trace builders, slope analysis, candidate stage runner, CPU test driver |
 | `code/tests/` | CPU end-to-end tests for preview, calibration, live, P2C and P3C plumbing |
+| `data/` | Dataset caches and processed questions; gitignored and rebuilt by the top-level README bootstrap |
 | `results/` | Run outputs (gitignored): `p2a/`, `p2b/`, `p2c/`, `p3c/`, `p3d/` and generated decisions |
 | `reports/` | Curated findings: `CONSOLIDATED-FINDINGS.md`, per-cycle results, pool and slope analysis |
 | `sbatch/` | Batch and in-allocation scripts; they never submit themselves |
@@ -83,10 +88,11 @@ export APY=${APY:-python3}  # analysis environment with math_verify
 bash $WEEK8/code/tools/run_cpu_all.sh          # pool, traces, audit, pre-calibration, tests
 $APY -m unittest discover -s $WEEK8/code/tests -p 'test_*.py'
 
-# P2C: build traces, plan, run on GPU, analyse
+# P2C: build traces, plan, run both stages on GPU, analyse
 $APY -m larb_week8.pilot --stage build --which both
 $APY -m larb_week8.pilot --stage plan --which both
 $PY  -m larb_week8.pilot --stage run --which a --out $WEEK8/results/p2c/pilot
+$PY  -m larb_week8.pilot --stage run --which b --out $WEEK8/results/p2c/pilot
 $APY -m larb_week8.pilot --stage analyse --out $WEEK8/results/p2c/pilot
 
 # P3C: prefilled-cohort cut stress

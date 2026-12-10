@@ -127,8 +127,9 @@ def build_main(rate: float, cohort_variant: str = "main", seeds: int = 4) -> dic
 
 def write_manifest(entries: dict) -> dict:
     path = config.TRACE_DIR / "manifest.json"
-    existing = config.read_json(path) if path.exists() else {"traces": {}}
-    existing.update({
+    existing, traces = config.merge_manifest_entries(path, entries)
+    manifest = dict(existing)
+    manifest.update({
         "generated_at": config.utc_now(),
         "pool": config.load_pool()["name"],
         "cohort_sha256": config.digest(config.COHORT_PATH),
@@ -137,10 +138,13 @@ def write_manifest(entries: dict) -> dict:
         "question_stride": config.load_pool()["seeding"]["question_stride"],
         "slo_seconds": config.load_qualify()["slo"]["deadline_seconds"],
         "calibration_warmup_seconds": config.load_qualify()["calibration"]["warmup_seconds"],
+        "traces": traces,
     })
-    existing.setdefault("traces", {}).update(entries)
-    config.write_json(path, existing)
-    return existing
+    if ({key: value for key, value in manifest.items() if key != "generated_at"}
+            == {key: value for key, value in existing.items() if key != "generated_at"}):
+        return existing
+    config.write_json(path, manifest)
+    return manifest
 
 
 def build_all(rates: list[float] | None = None, minutes: float | None = None,

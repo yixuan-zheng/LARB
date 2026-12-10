@@ -1,6 +1,7 @@
 # Local run outputs
 preflight/run-output/
 tmp/
+examples/output/
 
 # Python and tooling caches
 __pycache__/

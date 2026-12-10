@@ -85,6 +85,33 @@ def load_week7_cohort() -> dict:
     return read_json(WEEK7_COHORT_PATH)
 
 
+def repo_relative(path: Path) -> str:
+    """Return a stable repository-relative path for archived manifests."""
+    path = Path(path).resolve()
+    try:
+        return str(path.relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path)
+
+
+def merge_manifest_entries(path: Path, entries: dict) -> tuple[dict, dict]:
+    """Merge new trace entries into an existing manifest without rewriting it.
+
+    The historical manifests store trace files relative to the repository root.
+    Normalising before the comparison keeps a CPU rebuild from dirtying the
+    working tree just because the checkout moved or a timestamp changed.
+    """
+    path = Path(path)
+    manifest = read_json(path) if path.exists() else {"traces": {}}
+    merged = {**manifest.get("traces", {})}
+    for name, entry in entries.items():
+        row = dict(entry)
+        if "file" in row:
+            row["file"] = repo_relative(row["file"])
+        merged[name] = row
+    return manifest, merged
+
+
 def config_hashes() -> dict[str, str]:
     return {str(path.relative_to(WEEK8_ROOT)): digest(path)
             for path in sorted(CONFIG_DIR.glob("*.json"))}

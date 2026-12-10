@@ -1,0 +1,4 @@
+# CPU-only requirements for examples/
+# Verified with Python 3.9.25; matplotlib 3.9.2 is the paper's plotting version
+# (3.9.4 also reproduced byte-identical PNGs in this checkout).
+matplotlib==3.9.2

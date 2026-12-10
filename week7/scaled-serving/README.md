@@ -29,7 +29,7 @@ November 2026.
 | [plan/](plan/) | The plan's detailed chapters: rig design, experiment design, main path, risks, open decisions, feasibility and artifacts: files 07-13. |
 | [code/](code/README.md) | CPU-safe package, tests, tools and sbatch drafts. |
 | [configs/](configs/) | Frozen protocol, dataset, gate and main-run configurations. |
-| [data/](data/) | Raw and normalized dataset snapshots with manifests. |
+| `data/` | Raw and normalized dataset snapshots with manifests; gitignored and rebuilt by the top-level README bootstrap. |
 | [artifacts/](artifacts/) | Frozen cohort, traces and hash manifest. |
 | [reports/](reports/) | Consolidated P0 status and the P1 GPU gate report. |
 | [logs/](logs/), [results/](results/) | Isolated local outputs; logs and large run records are gitignored. |

@@ -27,12 +27,13 @@ The fixed deadline is 240 seconds from scheduled arrival. Administrative drain i
 
 ## Reproduce and verify
 
-From the repository root, set `LARB_PYTHON` to the pinned Python 3.10 vLLM environment and stage to a new directory. The workload manifest in this package is sufficient for the scored replay.
+From the repository root, set `LARB_PYTHON` to the pinned Python 3.10 vLLM environment and stage to a new directory. The workload manifest in this package is sufficient for the scored replay; `stage.py` also copies the reference `freeze.json`.
 
 ```sh
 repo="$PWD"
 pkg="$repo/week9/scaling-bridge"
-root="$(mktemp -d)"
+root="${SCRATCH:-$(mktemp -d)}/bridge-stage"
+mkdir -p "$root"
 "$LARB_PYTHON" "$pkg/stage.py" "$root/stage"
 cp "$pkg/bridge-workload.json" "$root/stage/"
 cp "$pkg/run.sbatch" "$root/"
@@ -45,9 +46,27 @@ cp "$repo/week9/adaptive-reasoning/integration/adapter.sha256" "$root/"
   SLOTS=16 "$LARB_PYTHON" test_http_bridge.py
   "$LARB_PYTHON" preflight.py
 )
+(
+  cd "$root"
+  find stage -type f -not -path '*/__pycache__/*' -not -name '*.pyc' -print0 \
+    | sort -z | xargs -0 sha256sum > input.sha256
+  sha256sum run.sbatch adapter.sha256 >> input.sha256
+  touch READY
+)
 python3 "$pkg/figures/build.py"  # Matplotlib
 ```
 
-The launcher accepts `BRIDGE_ROOT` and `SLOTS`. In the staged root, create `input.sha256` over `stage/`, `run.sbatch` and `adapter.sha256`, then create `READY`. Use the appropriate Slurm GPU, memory and wall time. The PACE launcher expects the pinned model, adapter and vLLM interpreter at the paths in its environment. It copies inputs to node-local storage and writes compact evidence incrementally under the staged root. For exact historical input identities see the checksum manifests. They refer to the staged archive and historical launcher at the time of execution. Published evidence removes workstation and scratch paths and trims verbose timing details from accepted records. Frozen outcomes and timing verdicts are preserved.
+The launcher accepts `BRIDGE_ROOT` and `SLOTS`; set `LARB_PYTHON`, `LARB_MODEL_PATH` and `LARB_ADAPTER` in the GPU shell or submission environment. `run.sbatch` sets 8 CPUs, 48 GB RAM and a 5 h wall time; submit it with the target GPU profile:
+
+```sh
+# 16-slot L40S
+sbatch --partition=coc-gpu --gres=gpu:l40s:1 \
+  --export=ALL,BRIDGE_ROOT="$root",SLOTS=16 "$root/run.sbatch"
+# 32-slot H100 or A100
+sbatch --partition=ice-gpu --gres=gpu:h100:1 \
+  --export=ALL,BRIDGE_ROOT="$root",SLOTS=32 "$root/run.sbatch"
+```
+
+The launcher copies inputs to node-local storage, verifies `input.sha256` and the adapter, and writes compact evidence incrementally under the staged root. For exact historical input identities see the checksum manifests. They refer to the staged archive and historical launcher at the time of execution. Published evidence removes workstation and scratch paths and trims verbose timing details from accepted records. Frozen outcomes and timing verdicts are preserved.
 
 Run `python analyze.py RUN_DIRECTORY` for request-paired differences, `python summarize.py RUN_DIRECTORY` for block tables, and `python plot.py RUN_DIRECTORY` for a per-device SVG. See [accuracy audit](ACCURACY-AUDIT.md) and [validation script](verify_results.py) for the CPU diagnostics. The [final report](FINAL-REPORT.md) records observed qualification, actual runtime, and rejected phases.

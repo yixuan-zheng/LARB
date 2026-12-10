@@ -1,0 +1,5 @@
+family,pairs,correct_4k,correct_8k,conversions,derailments
+AIME,87,26,41,18,3
+HMMT,33,9,8,2,3
+Omni-MATH,24,8,7,1,2
+CMIMC/SMT/Brumo,12,3,3,0,0

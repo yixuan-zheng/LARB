@@ -19,14 +19,13 @@ This screen tests whether a frozen probabilistic allocation improves deadline go
 
 ## Reproduce
 
-From a checkout containing the merged Week 9 reference and this directory, stage into a fresh path:
+From a checkout containing the merged Week 9 reference and this directory, stage into a fresh path and copy the frozen workload:
 
 ```sh
 bridge=week9/scaling-bridge
 stage="$SCRATCH/bridge-stage"
 "$LARB_PYTHON" "$bridge/stage.py" "$stage"
-"$LARB_PYTHON" "$bridge/freeze.py" "$ARCHIVED_REPLICATION_JSON" \
-  "$stage/freeze.json" "$stage/bridge-workload.json"
+cp "$bridge/bridge-workload.json" "$stage/"
 (
   cd "$stage"
   export PILOT_ROOT="$PWD" PYTHONPATH="$PWD:$PWD/repo/week7/scaled-serving/code"
@@ -36,7 +35,7 @@ stage="$SCRATCH/bridge-stage"
 )
 ```
 
-The bridge GPU entry point is `bridge.py` in the stage. Run inside a single GPU allocation, with a node-local staged copy, `SLOTS`, `LARB_THRESHOLD`, `LARB_MAX_NUM_SEQS`, the pinned `LARB_MODEL_PATH`, and verified `LARB_ADAPTER`. Set `PILOT_EVIDENCE_DIR` to a unique shared output directory. The production PACE launcher sets those variables and verifies the input and adapter hashes. The 32-slot A100 and H100 allocations each qualify and score independently. Compare their matched-arm results separately. The recorded `race-32.json` is submission provenance from the earlier single-winner plan and is no longer used at runtime.
+`stage.py` copies the reference pilot manifest (`freeze.json`) with the stage. `bridge-workload.json` is the frozen bridge workload; `freeze.py` is only needed to rebuild that file from an archived replication. The bridge GPU entry point is `bridge.py` in the stage. Run inside a single GPU allocation, with a node-local staged copy, `SLOTS`, `LARB_THRESHOLD`, `LARB_MAX_NUM_SEQS`, the pinned `LARB_MODEL_PATH`, and verified `LARB_ADAPTER`. Set `PILOT_EVIDENCE_DIR` to a unique shared output directory. The launcher sets the queue threshold and maximum concurrency from `SLOTS`, and verifies the input and adapter hashes. The 32-slot A100 and H100 allocations each qualify and score independently. Compare their matched-arm results separately. The recorded `race-32.json` is submission provenance from the earlier single-winner plan and is no longer used at runtime. See [METHODS.md](METHODS.md#reproduce-and-verify) for the `input.sha256`/`READY` setup and the `sbatch` resource flags.
 
 Each validated arm writes compact rows and a summary in `scored/`. The program updates `summaries.json`, `paired.json`, and `TABLES.md` after each arm. `traffic-lock.json`, `qualification/`, `validity/`, and `cut-audit/` record the eligibility checks. Run `python summarize.py RESULTS_DIR` to regenerate tables, and `python plot.py RESULTS_DIR` with Matplotlib to regenerate the presentation figure once scored results exist.
 
